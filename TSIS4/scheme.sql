@@ -1,0 +1,15 @@
+DROP TABLE IF EXISTS game_sessions;
+DROP TABLE IF EXISTS players;
+
+CREATE TABLE players (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE game_sessions (
+    id SERIAL PRIMARY KEY,
+    player_id INTEGER REFERENCES players(id) ON DELETE CASCADE,
+    score INTEGER NOT NULL,
+    level_reached INTEGER NOT NULL,
+    played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
